@@ -48,6 +48,10 @@ pub mod embedded;
 pub mod error;
 /// CUDA event management (timing, synchronization).
 pub mod event;
+/// Importing externally allocated memory (Vulkan/dma-buf interop).
+pub mod external_memory;
+/// Importing externally allocated synchronization objects (Vulkan/dma-buf interop).
+pub mod external_semaphore;
 /// Kernel launch configuration helpers.
 pub mod launch;
 /// Device memory allocation and transfer operations.
@@ -73,6 +77,8 @@ pub use device_buffer::{DeviceBuffer, DeviceCopy};
 pub use embedded::{EmbeddedModule, EmbeddedModuleError};
 pub use error::{DriverError, IntoResult};
 pub use event::CudaEvent;
+pub use external_memory::{ExternalMemory, ExternalMemoryFdKind};
+pub use external_semaphore::{ExternalSemaphore, ExternalSemaphoreFdKind};
 pub use launch::{
     BlockRequirement, DeviceLaunchLimits, DynamicSharedMemoryRequirement, KernelLaunchConfig,
     KernelLaunchContract, LaunchAxis, LaunchConfig, LaunchConfig1D, LaunchConfig2D, LaunchConfig3D,
